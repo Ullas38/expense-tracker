@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>📊 Personal Expense Tracker</h2>
+
+<div class="total-card">
+    <h3>Total Expense</h3>
+    <h1>₹ {{ total }}</h1>
+</div>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Category</th>
+        <th>Amount</th>
+        <th>Date</th>
+        <th>Action</th>
+    </tr>
+
+    {% for expense in expenses %}
+    <tr>
+        <td>{{ expense.id }}</td>
+        <td>{{ expense.category }}</td>
+        <td>₹ {{ expense.amount }}</td>
+        <td>{{ expense.date.strftime("%Y-%m-%d") }}</td>
+        <td>
+            <a class="delete btn" href="/delete/{{ expense.id }}">Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}
